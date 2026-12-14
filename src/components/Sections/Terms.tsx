@@ -30,7 +30,7 @@ const Terms: React.FC<TermsProps> = ({ lang }) => {
             <div className="fact orange"><strong>50%</strong><span>{lang === 'id' ? 'DP titip beli' : lang === 'en' ? 'DP for buy-for-me' : '買い付けDP'}</span></div>
             <div className="fact navy"><strong>1 kg</strong><span>{lang === 'id' ? 'Minimum charge' : lang === 'en' ? 'Minimum charge' : '最低料金'}</span></div>
             <div className="fact sky"><strong>H-2</strong><span>{lang === 'id' ? 'Barang tiba di warehouse' : lang === 'en' ? 'Items at warehouse' : '倉庫到着期限'}</span></div>
-            <div className="fact white"><strong>2–5×</strong><span>{lang === 'id' ? 'Flight per bulan' : lang === 'en' ? 'Flights per month' : '月のフライト'}</span></div>
+            <div className="fact white"><strong>20+</strong><span>{lang === 'id' ? 'Flight per tahun' : lang === 'en' ? 'Flights per year' : '年間フライト'}</span></div>
           </div>
         </div>
 
@@ -139,7 +139,7 @@ const Terms: React.FC<TermsProps> = ({ lang }) => {
               <li>{lang === 'id' ? 'DP 50% untuk titip beli (kecuali kesepakatan)' : lang === 'en' ? '50% DP for buy for me (unless otherwise agreed)' : '買い付け依頼の50％のDP（別途合意がない限り）'}</li>
               <li>{lang === 'id' ? 'Sistem per kg dibulatkan ke atas' : lang === 'en' ? 'Per kg system rounded up' : '1kg単位のシステム（切り上げ）'}</li>
               <li>{lang === 'id' ? 'Minimum charge 1 kg' : lang === 'en' ? 'Minimum charge 1 kg' : '最低料金1kg'}</li>
-              <li>{lang === 'id' ? 'Penerbangan rutin 2–5 kali per bulan' : lang === 'en' ? 'Routine flights 2–5 times a month' : '月に2〜5回の定期便'}</li>
+              <li>{lang === 'id' ? 'Penerbangan rutin setiap bulan, 20+ flight per tahun' : lang === 'en' ? 'Routine flights every month, 20+ a year' : '毎月の定期便、年間20便以上'}</li>
             </ul>
             </div>
             </div>

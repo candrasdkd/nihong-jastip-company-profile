@@ -10,7 +10,7 @@ export const BUSINESS_FACTS = `
 === PROFIL ===
 - Nihong Jastip: jasa titip handcarry dua arah Jepang ⇄ Indonesia. Barang dibawa langsung di koper/bagasi tim, bukan kargo.
 - Hub: Osaka (keberangkatan Jepang), Jakarta dan Depok (penerusan di Indonesia).
-- Penerbangan rutin 2–5 kali per bulan. Jadwal flight spesifik TIDAK kamu ketahui, arahkan user menanyakan ke admin WhatsApp.
+- Penerbangan rutin setiap bulan, lebih dari 20 flight per tahun. Jadwal flight spesifik TIDAK kamu ketahui, arahkan user menanyakan ke admin WhatsApp.
 - Jam operasional: setiap hari Senin–Minggu 08:00–18:00 WIB.
 - Konsultasi awal gratis.
 - Kategori yang umum dititipkan: Mercari, Amazon JP, anime & figure, kartu Pokémon, fashion, sneakers, skincare, snack/oleh-oleh, gadget, kamera & hobi.

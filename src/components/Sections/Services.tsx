@@ -74,7 +74,7 @@ const Services: React.FC<ServicesProps> = ({ lang, onSelect, openWhatsApp }) => 
             </div>
             <ul>
               <li><CheckCircle2 size={18} /> {lang === 'id' ? 'Titip beli (Mercari, Amazon JP, Anime, Fashion) & titip bawa' : lang === 'en' ? 'Buy-for-me (Mercari, Amazon JP, Anime, Fashion) & carry-for-me' : '買い付け代行（メルカリ・Amazon等）＆持ち込み代行'}</li>
-              <li><CheckCircle2 size={18} /> {lang === 'id' ? 'Penerbangan rutin 2–5 kali setiap bulan' : lang === 'en' ? 'Scheduled flights 2–5 times per month' : '月2〜5回の定期フライト便'}</li>
+              <li><CheckCircle2 size={18} /> {lang === 'id' ? 'Penerbangan rutin setiap bulan, 20+ flight per tahun' : lang === 'en' ? 'Scheduled flights every month, 20+ a year' : '毎月の定期便、年間20便以上'}</li>
             </ul>
             <button className="service-link" onClick={onSelect}>
               {lang === 'id' ? 'Lihat tarif handcarry' : lang === 'en' ? 'View handcarry rates' : 'ハンドキャリー料金を見る'} <ArrowUpRight size={18} />

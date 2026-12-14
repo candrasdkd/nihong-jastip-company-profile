@@ -25,6 +25,7 @@ import StickyCta from '../../components/UI/StickyCta';
 import Terms from '../../components/Sections/Terms';
 import FAQ from '../../components/Sections/FAQ';
 import Contact from '../../components/Sections/Contact';
+import ShipmentGallery from '../../components/Sections/ShipmentGallery';
 import { useRouter } from 'next/navigation';
 
 export default function Home({ params }: { params: Promise<{ lang: Language }> }) {
@@ -97,6 +98,8 @@ export default function Home({ params }: { params: Promise<{ lang: Language }> }
       />
 
       <Hubs lang={lang} />
+
+      <ShipmentGallery lang={lang} />
 
       <Calculator lang={lang} />
 

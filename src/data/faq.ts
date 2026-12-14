@@ -8,7 +8,7 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
     },
     {
       question: 'Berapa lama waktu pengiriman Jastip Handcarry?',
-      answer: 'Penerbangan rutin kami berjalan 2–5 kali setiap bulan. Barang tiba di Indonesia atau Jepang segera setelah tim kami mendarat, lalu diteruskan ke alamat penerima dalam 1–3 hari kerja.',
+      answer: 'Penerbangan rutin kami berjalan setiap bulan, lebih dari 20 flight per tahun. Barang tiba di Indonesia atau Jepang segera setelah tim kami mendarat, lalu diteruskan ke alamat penerima dalam 1–3 hari kerja.',
     },
     {
       question: 'Apakah pengiriman bisa dipantau?',
@@ -42,7 +42,7 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
     },
     {
       question: 'How long does Jastip Handcarry delivery take?',
-      answer: 'We operate 2–5 scheduled flights per month. Items arrive in Indonesia or Japan as soon as our team lands, then are forwarded to your address within 1–3 business days.',
+      answer: 'We fly on a regular schedule every month, with 20+ flights a year. Items arrive in Indonesia or Japan as soon as our team lands, then are forwarded to your address within 1–3 business days.',
     },
     {
       question: 'Can the shipment be tracked?',
@@ -76,7 +76,7 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
     },
     {
       question: 'ハンドキャリーの配送にはどのくらいの時間がかかりますか？',
-      answer: '月に2〜5回の定期便を運航しています。チームが日本またはインドネシアに到着次第、1〜3営業日以内にご指定の住所へ国内配送します。',
+      answer: '毎月定期便を運航しており、年間20便以上です。チームが日本またはインドネシアに到着次第、1〜3営業日以内にご指定の住所へ国内配送します。',
     },
     {
       question: '配送状況を確認できますか？',

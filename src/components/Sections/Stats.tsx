@@ -15,7 +15,7 @@ const Stats: React.FC<{ lang: Language }> = ({ lang }) => {
       value: 2,
       suffix: '+',
       label: t('tahun melayani', 'years serving', '年の実績'),
-      note: t('Handcarry rutin 2–5 flight per bulan', 'Regular handcarry, 2–5 flights a month', '月2〜5回の定期フライト'),
+      note: t('Handcarry rutin, 20+ flight per tahun', 'Regular handcarry, 20+ flights a year', '定期ハンドキャリー、年間20便以上'),
     },
     {
       tone: 'navy',
