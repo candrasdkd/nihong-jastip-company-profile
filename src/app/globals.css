@@ -950,3 +950,8 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0
 @media (max-width: 720px) {
   .pref-options button { min-height: 40px; }
 }
+
+/* Chat: teks tebal dari balasan AI */
+.chatbot-message-bubble strong { font-weight: 700; }
+.chatbot-message-bubble a { font-weight: 600; }
+.chatbot-message-wrapper.user .chatbot-message-bubble a { color: #93c5fd; }

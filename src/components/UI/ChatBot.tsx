@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Bot, Loader2 } from 'lucide-react';
 import { Language } from '../../types';
@@ -27,6 +27,16 @@ const ChatBot: React.FC<ChatBotProps> = ({ lang }) => {
     hasUserMessage,
     chatData
   } = useChat(lang);
+
+  const t = (id: string, en: string, jp: string) => (lang === 'id' ? id : lang === 'en' ? en : jp);
+
+  // Tutup chat dengan tombol Esc.
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setIsOpen(false); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [isOpen, setIsOpen]);
 
   return (
     <div className="chatbot-wrapper">
@@ -118,12 +128,15 @@ const ChatBot: React.FC<ChatBotProps> = ({ lang }) => {
                   onChange={(e) => setInputValue(e.target.value)}
                   onKeyPress={(e) => e.key === 'Enter' && handleSend()}
                   placeholder={chatData.placeholder}
+                  aria-label={t('Tulis pesan', 'Type a message', 'メッセージを入力')}
+                  maxLength={600}
                   className="chatbot-input"
                 />
                 <button
                   onClick={handleSend}
                   disabled={!inputValue.trim() || isTyping}
                   className="chatbot-send-btn"
+                  aria-label={t('Kirim pesan', 'Send message', '送信')}
                 >
                   <Send size={16} />
                 </button>

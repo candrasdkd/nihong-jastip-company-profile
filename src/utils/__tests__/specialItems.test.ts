@@ -20,4 +20,11 @@ describe('mentionsSpecialItem', () => {
     'berapa besar biayanya?',
     'kartu pokemon 0.3 kg',
   ])('tidak salah deteksi: %s', (t) => expect(mentionsSpecialItem(t)).toBe(false));
+
+  it('mengenali barang berbaterai litium', () => {
+    for (const text of ['mau titip powerbank 20000 mAh', 'bisa bawa vape?', 'power bank anker', 'モバイルバッテリーは送れますか', 'spare battery for camera']) {
+      expect(mentionsSpecialItem(text)).toBe(true);
+    }
+    expect(mentionsSpecialItem('titip skincare dan snack 2 kg')).toBe(false);
+  });
 });

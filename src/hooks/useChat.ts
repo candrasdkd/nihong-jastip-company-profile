@@ -94,10 +94,10 @@ export const useChat = (lang: string) => {
         body: JSON.stringify({ message: userMessage.text, history, lang })
       });
 
-      if (!res.ok) throw new Error('API Error');
-
-      const data = await res.json();
-      const replyText: string = data.reply;
+      // Server mengirim pesan yang jelas juga saat gagal (terlalu panjang, terlalu cepat, AI penuh): tampilkan itu.
+      const data = await res.json().catch(() => null);
+      const replyText: string = typeof data?.reply === 'string' ? data.reply.trim() : '';
+      if (!replyText) throw new Error('API Error');
       const msgId = (Date.now() + 1).toString();
 
       // Delay 3 detik sambil tetap menampilkan loading indicator

@@ -23,6 +23,10 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
       answer: 'Ya, kami tidak melayani pengiriman barang terlarang seperti narkoba, senjata, bahan mudah meledak, aerosol, hewan hidup, tanaman, dan barang ilegal lainnya. Ukuran barang juga menyesuaikan kapasitas koper/bagasi.',
     },
     {
+      question: 'Apakah powerbank, vape, atau barang berbaterai bisa dititipkan?',
+      answer: 'Bisa, tetapi wajib dikonfirmasi ke admin lebih dulu. Barang berbaterai litium seperti powerbank, vape/rokok elektrik, dan baterai lepas punya batasan jumlah dan kapasitas di penerbangan. Kirim jenis barang, jumlah, dan kapasitas baterainya (mAh/Wh) ke admin supaya bisa dicek sebelum dibawa.',
+    },
+    {
       question: 'Bagaimana sistem pembayaran?',
       answer: 'Kami menerima pembayaran melalui transfer bank dan e-wallet. Untuk layanan titip beli tersedia sistem DP 50% di awal (kecuali kesepakatan khusus) dengan pelunasan sebelum pengiriman.',
     },
@@ -57,6 +61,10 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
       answer: 'Yes, we do not accept prohibited items such as drugs, weapons, explosives, aerosols, live animals, plants, and other illegal goods. Item dimensions are also subject to suitcase/luggage capacity.',
     },
     {
+      question: 'Can you carry power banks, vapes, or other battery-powered items?',
+      answer: 'Yes, but they must be confirmed with our admin first. Lithium battery items such as power banks, vapes/e-cigarettes, and spare batteries are subject to airline limits on quantity and capacity. Send the item type, quantity, and battery capacity (mAh/Wh) to our admin so it can be checked before the flight.',
+    },
+    {
       question: 'What is the payment system like?',
       answer: 'We accept payments via bank transfer and e-wallets. For buy-for-me requests, a 50% DP (down payment) system is available (unless agreed otherwise) with final settlement before dispatch.',
     },
@@ -89,6 +97,10 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
     {
       question: '持ち込み・発送できないものはありますか？',
       answer: 'はい、麻薬、武器、爆発物、エアゾール類、生きている動物、植物、その他の違法品はお取り扱いできません。また、スーツケース・手荷物の容量内に限られます。',
+    },
+    {
+      question: 'モバイルバッテリーや電子タバコなど、バッテリー内蔵品は預けられますか？',
+      answer: 'はい、お預かりできますが、事前に担当者への確認が必要です。モバイルバッテリー、電子タバコ、予備電池などのリチウム電池製品は、航空機への持ち込みに個数・容量の制限があります。品名・個数・バッテリー容量（mAh/Wh）を担当者にお知らせください。',
     },
     {
       question: '支払い方法はどうなっていますか？',

@@ -1,4 +1,4 @@
-import { renderText } from '../textUtils';
+import { renderText, tidyChatText } from '../textUtils';
 
 describe('textUtils', () => {
   describe('renderText', () => {
@@ -57,6 +57,36 @@ describe('textUtils', () => {
       expect(result.length).toBe(1); 
       // Karena tak ada URL, seluruh string dibungkus tag span tunggal
       expect((result[0] as any).props.children).toBe(text);
+    });
+  });
+
+  describe('markdown ringan dari balasan AI', () => {
+    it('merapikan poin, judul, kutipan, dan kode', () => {
+      expect(tidyChatText('### Biaya\n> kutipan\n- satu\n* dua\n---\npakai `kode`')).toBe('Biaya\nkutipan\n• satu\n• dua\n\npakai kode');
+    });
+
+    it('membuang tanda *miring* tanpa merusak **tebal** atau tanda kali', () => {
+      expect(tidyChatText('*Catatan:* harga **¥1,350** untuk 30 * 25 * 20 cm')).toBe('Catatan: harga **¥1,350** untuk 30 * 25 * 20 cm');
+    });
+
+    it('membuka tautan <url> dan [teks](url) tanpa merusak alamatnya', () => {
+      expect(tidyChatText('WhatsApp: <https://wa.me/123>')).toBe('WhatsApp: https://wa.me/123');
+      expect(tidyChatText('[admin](https://wa.me/123)')).toBe('admin: https://wa.me/123');
+      const result = renderText('Hubungi <https://wa.me/123>.');
+      const anchor = (result[1] as any).props.children[0];
+      expect(anchor.props.href).toBe('https://wa.me/123');
+    });
+
+    it('merender **tebal** sebagai <strong> dan menyembunyikan ** yang belum berpasangan', () => {
+      const [span] = renderText('Total **¥1,350** ya') as any[];
+      const strong = span.props.children[1];
+      expect(strong.type).toBe('strong');
+      expect(strong.props.children).toBe('¥1,350');
+
+      const [partial] = renderText('Total **¥1,3') as any[];
+      const kinds = partial.props.children.map((c: any) => c.type);
+      expect(kinds).not.toContain('strong');
+      expect(JSON.stringify(partial.props.children)).not.toContain('**');
     });
   });
 });
