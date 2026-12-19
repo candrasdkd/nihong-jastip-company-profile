@@ -43,7 +43,7 @@ const Footer: React.FC<FooterProps> = ({ lang, handleNavClick }) => {
             </div>
             <p>
               {lang === 'id'
-                ? 'Mitra jastip handcarry terpercaya Anda. Menghubungkan Jepang dan Indonesia dengan layanan aman dan cepat.'
+                ? 'Mitra jastip handcarry terpercayamu. Menghubungkan Jepang dan Indonesia dengan layanan aman dan cepat.'
                 : lang === 'en'
                   ? 'Your trusted handcarry partner. Connecting Japan and Indonesia with safe and fast personal shopper services.'
                   : '信頼できるハンドキャリーパートナー。日本とインドネシアを安全かつ迅速に結びます。'}
@@ -70,8 +70,11 @@ const Footer: React.FC<FooterProps> = ({ lang, handleNavClick }) => {
               <li><a href="#home" onClick={handleNavClick('home')}>{lang === 'id' ? 'Beranda' : lang === 'en' ? 'Home' : 'ホーム'}</a></li>
               <li><a href="#process" onClick={handleNavClick('process')}>{lang === 'id' ? 'Cara Kerja' : lang === 'en' ? 'How It Works' : 'ご利用の流れ'}</a></li>
               <li><a href="#calculator" onClick={handleNavClick('calculator')}>{lang === 'id' ? 'Cek Tarif' : lang === 'en' ? 'Rates' : '料金'}</a></li>
-              <li><a href="#faq" onClick={handleNavClick('faq')}>FAQ</a></li>
+              <li><a href="#yamato" onClick={handleNavClick('yamato')}>{lang === 'id' ? 'Ongkir Yamato' : lang === 'en' ? 'Yamato Shipping' : 'ヤマト送料'}</a></li>
+              <li><a href="#order" onClick={handleNavClick('order')}>{lang === 'id' ? 'Titip Beli' : lang === 'en' ? 'Buy-for-me' : '買い付け'}</a></li>
               <li><a href="#terms" onClick={handleNavClick('terms')}>{lang === 'id' ? 'Ketentuan' : lang === 'en' ? 'Terms' : '規約'}</a></li>
+              <li><a href="#faq" onClick={handleNavClick('faq')}>FAQ</a></li>
+              <li><a href="#contact" onClick={handleNavClick('contact')}>{lang === 'id' ? 'Kontak' : lang === 'en' ? 'Contact' : 'お問い合わせ'}</a></li>
             </ul>
           </motion.div>
 

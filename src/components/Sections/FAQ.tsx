@@ -27,7 +27,7 @@ const FAQ: React.FC<FAQProps> = ({ lang, faqData, activeFaqs, toggleFaq, openWha
           >
             <span className="eyebrow">{t('Sering ditanyakan', 'Common questions', 'よくあるご質問')}</span>
             <h2>{t('Pertanyaan Umum seputar Jastip Jepang', 'Frequently Asked Questions', 'よくある質問')}</h2>
-            <p>{t('Semua yang perlu Anda ketahui tentang layanan kami', 'Everything you need to know about our services', '当社のサービスについて知っておくべきことすべて')}</p>
+            <p>{t('Semua yang perlu kamu ketahui tentang layanan kami', 'Everything you need to know about our services', '当社のサービスについて知っておくべきことすべて')}</p>
           </motion.div>
 
           {openWhatsApp && (

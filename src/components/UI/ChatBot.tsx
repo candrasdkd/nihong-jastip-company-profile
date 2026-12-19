@@ -35,6 +35,8 @@ const ChatBot: React.FC<ChatBotProps> = ({ lang }) => {
         whileTap={{ scale: 0.9 }}
         onClick={() => setIsOpen(!isOpen)}
         className="chatbot-toggle"
+        aria-label={isOpen ? (lang === 'id' ? 'Tutup chat' : lang === 'en' ? 'Close chat' : 'チャットを閉じる') : (lang === 'id' ? 'Buka chat Nihong AI' : lang === 'en' ? 'Open Nihong AI chat' : 'Nihong AIチャットを開く')}
+        aria-expanded={isOpen}
       >
         <AnimatePresence mode="wait">
           {isOpen

@@ -46,16 +46,16 @@ const Hero: React.FC<HeroProps> = ({ lang, openWhatsApp, setActiveMenu, scrollTo
         >
           <motion.div variants={itemVariants} className="hero-badge">
             <span className="badge-dot" aria-hidden="true" />
-            {lang === 'id' ? 'Dipercaya 500+ customer' : lang === 'en' ? 'Trusted by 500+ customers' : '200人以上のお客様に選ばれています'}
+            {lang === 'id' ? 'Dipercaya 500+ customer' : lang === 'en' ? 'Trusted by 500+ customers' : '500人以上のお客様に選ばれています'}
           </motion.div>
 
           <motion.h1 variants={itemVariants}>
             {lang === 'id' ? (
-              <>Jastip Jepang Terpercaya — <span className="highlight">Titip Belanja Tanpa Ribet.</span></>
+              <><span className="hero-line">Jastip Jepang Terpercaya — </span><span className="hero-line"><span className="highlight">Titip Belanja Tanpa Ribet.</span></span></>
             ) : lang === 'en' ? (
-              <>Shop from Japan, <span className="highlight">without the hassle.</span></>
+              <><span className="hero-line">Shop from Japan, </span><span className="hero-line"><span className="highlight">without the hassle.</span></span></>
             ) : (
-              <>日本のお買い物を、<span className="highlight">もっとかんたんに。</span></>
+              <><span className="hero-line">日本のお買い物を、</span><span className="hero-line"><span className="highlight">もっとかんたんに。</span></span></>
             )}
           </motion.h1>
 

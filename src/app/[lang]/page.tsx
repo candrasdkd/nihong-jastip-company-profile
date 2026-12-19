@@ -20,6 +20,7 @@ import OrderBuilder from '../../components/Sections/OrderBuilder';
 import Hubs from '../../components/Sections/Hubs';
 import ScrollProgress from '../../components/UI/ScrollProgress';
 import Calculator from '../../components/Sections/Calculator';
+import YamatoCalculator from '../../components/Sections/YamatoCalculator';
 import Categories from '../../components/Sections/Categories';
 import StickyCta from '../../components/UI/StickyCta';
 import Terms from '../../components/Sections/Terms';
@@ -102,6 +103,8 @@ export default function Home({ params }: { params: Promise<{ lang: Language }> }
       <ShipmentGallery lang={lang} />
 
       <Calculator lang={lang} />
+
+      <YamatoCalculator lang={lang} />
 
       <OrderBuilder lang={lang} />
       <Terms lang={lang} />

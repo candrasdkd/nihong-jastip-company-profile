@@ -12,7 +12,7 @@ const FAQ_DATA: Record<string, FaqItem[]> = {
     },
     {
       question: 'Apakah pengiriman bisa dipantau?',
-      answer: 'Ya, tim kami akan memberikan update status secara personal mulai dari pembelian atau penerimaan barang di warehouse, keberangkatan flight, hingga paket tiba di tangan Anda.',
+      answer: 'Ya, tim kami akan memberikan update status secara personal mulai dari pembelian atau penerimaan barang di warehouse, keberangkatan flight, hingga paket tiba di tanganmu.',
     },
     {
       question: 'Bagaimana dengan urusan pajak dan bea cukai?',

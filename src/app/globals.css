@@ -278,7 +278,7 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0
 @media (max-width: 520px) { .stat { padding: 20px 18px; border-radius: 22px; } .stat.orange { border-top-left-radius: 40px; } .stat.white { border-bottom-right-radius: 40px; } .stat-icon { margin-bottom: 16px; } }
 
 /* ---------- Process ---------- */
-.process { padding: clamp(72px, 10vw, 136px) 0; }
+.process { padding: clamp(72px, 10vw, 136px) 0 clamp(40px, 5vw, 64px); }
 .process-progress { display: none; }
 .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); }
 .process-step { padding: 28px 28px 8px 0; position: relative; }
@@ -805,4 +805,148 @@ h1, h2, h3 { font-family: var(--font-head); font-weight: 700; letter-spacing: -0
 }
 @media (prefers-reduced-motion: reduce) {
   .hubs-truck, .hubs-plane { display: none; }
+}
+
+/* ---------- Kalkulator ongkir Yamato (dari gudang Osaka) ---------- */
+.yamato { padding: clamp(72px, 10vw, 136px) 0; }
+.yamato-sum { font-size: 0.82rem; color: var(--mute); font-weight: 600; }
+.yamato-sum b { color: var(--ink); }
+.yamato-dims { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.yamato-dims label { display: grid; gap: 6px; font-size: 0.78rem; font-weight: 600; color: var(--ink-2); }
+.yamato-dims input { width: 100%; min-height: 48px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: var(--paper); font-weight: 700; font-variant-numeric: tabular-nums; }
+.yamato-dims input:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+.yamato-sizes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.yamato-sizes li { display: grid; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: var(--r-md); background: var(--paper); transition: border-color 0.2s, background 0.2s; }
+.yamato-sizes li.on { border-color: var(--ink); background: #fff4e2; box-shadow: 3px 3px 0 var(--ink); }
+.yamato-sizes b { font-family: var(--font-head); font-size: 1.05rem; }
+.yamato-sizes small { color: var(--mute); font-size: 0.7rem; font-weight: 600; }
+.yamato-sizes strong { font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+.yamato .calc-route { display: inline-flex; align-items: center; gap: 6px; }
+.yamato-fx { margin-left: 6px; font-size: 0.74rem; font-weight: 600; color: #9fb3d9; }
+.yamato .calc-disclaimer a { text-decoration: underline; font-weight: 700; color: var(--ink-2); }
+@media (max-width: 720px) {
+  .yamato-dims, .yamato-sizes { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Revisi tampilan ---------- */
+.calc-chips button em, .calc-chips button small { white-space: nowrap; }
+.yamato .calc-label-row { flex-wrap: wrap; gap: 4px 12px; }
+.yamato-sum { white-space: nowrap; }
+@media (max-width: 720px) {
+  /* Hero: teks & tombol dulu, ilustrasi menyusul */
+  .hero-art-wrap { order: 0; }
+  .hero-art { max-width: 320px; }
+  /* Peta hub: label cukup besar untuk dibaca di layar kecil */
+  .hubs-city text, .hubs-node text { font-size: 40px; }
+  .hubs-region, .hubs-more { display: none; } /* bertabrakan dengan label kota; sudah diwakili badge di bawah peta */
+  .hubs-city circle { r: 9px; }
+  /* Chat sejajar dengan bar WhatsApp, bukan menumpuk di atasnya */
+  .chatbot-wrapper { right: 12px; bottom: 12px; }
+  .sticky-cta { right: 78px; padding-left: 16px; gap: 8px; }
+  .sticky-cta span { font-size: 0.8rem; min-width: 0; white-space: nowrap; }
+  .sticky-cta { padding-left: 14px; }
+  .sticky-cta small { display: none; }
+  .sticky-cta button { padding: 0 12px; gap: 6px; flex-shrink: 0; }
+  .calc-chips button { text-align: left; }
+}
+.nav a, .header-wa-button { white-space: nowrap; }
+.logo-section { flex-shrink: 0; }
+.logo-section .logo, .logo-section .tagline { white-space: nowrap; }
+/* Menu enam item tidak muat di laptop kecil: pakai hamburger lebih awal */
+@media (max-width: 1180px) {
+  .nav, .header-wa-button { display: none; }
+  .hamburger-btn { display: inline-flex; }
+}
+/* Area sentuh yang nyaman untuk jari */
+.calc-reset { padding: 12px 6px; margin: -12px -6px; }
+.order-send { white-space: nowrap; }
+.order-send svg { flex-shrink: 0; }
+@media (max-width: 720px) {
+  .order-send { width: 100%; padding: 0 14px; }
+  .footer-section.links li { margin-bottom: 0; }
+  .footer-section.links a { display: inline-block; padding: 11px 0; }
+}
+/* Peta hub di tablet: label kota sedikit lebih besar */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .hubs-city text { font-size: 24px; }
+  .hubs-node text { font-size: 26px; }
+}
+/* HP sangat kecil (≤359 px): header dan kartu kalkulator tetap muat */
+.calc-card > *, .calc-controls > * { min-width: 0; }
+@media (max-width: 359px) {
+  .header .container { gap: 10px; }
+  .logo-section { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .logo-section .logo { font-size: 1.05rem; }
+  .logo-section .tagline { display: none; }
+}
+@media (max-width: 359px) {
+  .sticky-cta { padding: 8px; }
+  .sticky-cta span { display: none; }
+  .sticky-cta button { flex: 1; justify-content: center; }
+}
+/* Tombol hasil kalkulator: rapi saat teksnya (mis. versi Inggris) turun dua baris */
+.calc-cta { padding: 10px 20px; text-align: center; line-height: 1.25; }
+.calc-cta svg { flex-shrink: 0; }
+/* Hero di HP: jarak lebih rapat supaya ilustrasi ikut terlihat, tombol berdampingan di layar sedang */
+@media (max-width: 720px) {
+  .hero { padding-top: 104px; }
+  .hero-grid { gap: 20px; }
+  .hero-badge { margin-bottom: 18px; }
+  .hero-description { margin-top: 16px; font-size: 1rem; }
+  .hero-cta { margin-top: 22px; gap: 10px; }
+  .hero-assurances { margin-top: 16px; }
+}
+@media (min-width: 480px) and (max-width: 720px) {
+  .hero-cta { flex-wrap: nowrap; }
+  .hero-cta .cta-button { width: auto; flex: 0 0 auto; white-space: nowrap; }
+}
+/* Judul hero: di HP tiap bagian jadi blok sendiri dan diseimbangkan, supaya highlight tidak pecah tanggung */
+.hero-line { display: inline; }
+@media (max-width: 720px) {
+  .hero-line { display: block; text-wrap: balance; }
+}
+/* Bahasa Jepang: jangan pecah di tengah frasa */
+:lang(ja) .hero-line { display: block; }
+:lang(ja) .hero h1 { word-break: keep-all; overflow-wrap: anywhere; font-size: clamp(2rem, 3.9vw, 3.3rem); }
+@media (max-width: 359px) {
+  :lang(ja) .hero h1 { font-size: 1.75rem; }
+}
+/* Hero di HP: judul mengisi lebar layar, ilustrasi langsung menyusul tanpa jeda kosong */
+@media (max-width: 720px) {
+  .hero h1 { font-size: clamp(2.4rem, 12.5vw, 3.6rem); }
+  .hero-grid { gap: 4px; }
+  .hero-assurances { gap: 6px 16px; }
+}
+@media (max-width: 359px) {
+  .hero h1 { font-size: 2.35rem; }
+}
+
+/* ---------- Pemilih prefektur (kalkulator Yamato) ---------- */
+.pref-picker { position: relative; }
+.pref-trigger { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 16px; border: 2px solid var(--ink); border-radius: var(--r-md); background: #fff; color: var(--ink); text-align: left; transition: box-shadow 0.2s, transform 0.2s var(--ease); }
+.pref-trigger:hover, .pref-picker.open .pref-trigger { box-shadow: 4px 4px 0 var(--ink); transform: translate(-2px, -2px); }
+.pref-trigger:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.pref-trigger > svg:first-child { color: var(--orange-d); flex-shrink: 0; }
+.pref-current { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+.pref-current b { font-family: var(--font-head); font-size: 1.1rem; }
+.pref-current small { color: var(--mute); font-size: 0.76rem; font-weight: 600; }
+.pref-chevron { flex-shrink: 0; transition: transform 0.25s var(--ease); }
+.pref-picker.open .pref-chevron { transform: rotate(180deg); }
+.pref-panel { position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 10px); display: flex; flex-direction: column; max-height: 340px; background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; animation: pref-in 0.18s var(--ease) both; }
+@keyframes pref-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.pref-search { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1.5px solid var(--line); color: var(--mute); }
+.pref-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font-weight: 600; color: var(--ink); }
+.pref-list { overflow-y: auto; padding: 6px 16px 14px; overscroll-behavior: contain; }
+.pref-group { padding: 10px 0; }
+.pref-group + .pref-group { border-top: 1px dashed var(--line); }
+.pref-group-label { display: block; margin-bottom: 8px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mute); }
+.pref-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.pref-options button { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 13px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.9rem; transition: border-color 0.15s, background 0.15s; }
+.pref-options button:hover { border-color: var(--ink); background: #fff; }
+.pref-options button:focus-visible { outline: 2px solid var(--orange); outline-offset: 1px; }
+.pref-options button.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.pref-empty { padding: 18px 0 8px; color: var(--mute); font-size: 0.9rem; }
+@media (max-width: 720px) {
+  .pref-options button { min-height: 40px; }
 }

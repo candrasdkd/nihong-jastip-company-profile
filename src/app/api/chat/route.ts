@@ -5,6 +5,8 @@ import { estimateHandcarry, Direction } from '../../../utils/handcarry';
 import { fetchJpyIdr } from '../../../utils/rate';
 import { detectLang, LANG_NAME, ChatLang } from '../../../utils/detectLang';
 import { mentionsSpecialItem } from '../../../utils/specialItems';
+import { YAMATO_REGIONS } from '../../../data/yamato';
+import { estimateYamato } from '../../../utils/yamato';
 
 // Node.js runtime untuk kompatibilitas groq-sdk di Vercel
 export const runtime = 'nodejs';
@@ -54,9 +56,65 @@ const TOOLS: Groq.Chat.Completions.ChatCompletionTool[] = [
       },
     },
   },
+  {
+    type: 'function',
+    function: {
+      name: 'estimate_yamato_cost',
+      description:
+        'Hitung ongkir resmi Yamato TA-Q-BIN dari gudang Osaka ke satu prefektur di Jepang, dari ukuran dan berat paket. Selalu gunakan ini untuk pertanyaan ongkir domestik Jepang/Yamato; jangan menghitung sendiri.',
+      parameters: {
+        type: 'object',
+        properties: {
+          prefecture: {
+            type: 'string',
+            enum: YAMATO_REGIONS.flatMap((r) => r.prefectures.map((x) => x.key)),
+            description: 'Prefektur tujuan di Jepang (romaji huruf kecil), mis. tokyo, hokkaido, fukuoka.',
+          },
+          length_cm: { type: 'number', description: 'Panjang paket (cm).' },
+          width_cm: { type: 'number', description: 'Lebar paket (cm).' },
+          height_cm: { type: 'number', description: 'Tinggi paket (cm).' },
+          weight_kg: { type: 'number', description: 'Berat paket termasuk kemasan (kg).' },
+        },
+        required: ['prefecture', 'length_cm', 'width_cm', 'height_cm', 'weight_kg'],
+      },
+    },
+  },
 ];
 
+const runYamatoTool = async (rawArgs: string, lang: ChatLang): Promise<string> => {
+  let a: { prefecture?: string; length_cm?: number; width_cm?: number; height_cm?: number; weight_kg?: number };
+  try {
+    a = JSON.parse(rawArgs || '{}');
+  } catch {
+    return JSON.stringify({ error: 'invalid_arguments' });
+  }
+  const dims = [Number(a.length_cm), Number(a.width_cm), Number(a.height_cm)];
+  const est = estimateYamato(String(a.prefecture || ''), dims, Number(a.weight_kg));
+  if (!est) {
+    return JSON.stringify({
+      error: 'outside_takkyubin_limits_or_invalid',
+      instruction: 'Jangan beri angka. Jelaskan batas TA-Q-BIN (jumlah 3 sisi maks. 200 cm, berat maks. 30 kg, satu sisi maks. 170 cm) atau minta data yang kurang, lalu arahkan ke admin WhatsApp.',
+    });
+  }
+  const fx = await fetchJpyIdr();
+  const yen = `¥${est.fare.toLocaleString('en-US')}`;
+  const rupiah = fx ? ` ≈ Rp ${(Math.round((est.fare * fx.rate) / 1000) * 1000).toLocaleString('id-ID')}` : '';
+  const { prefecture, samePrefecture } = est.destination;
+  const box = `${dims.join(' × ')} cm (${est.sumCm} cm), ${Number(a.weight_kg)} kg`;
+  const readyText = {
+    id: `Ongkir Yamato dari gudang Osaka ke ${prefecture.en}${samePrefecture ? ' (tarif sesama prefektur)' : ''}. Paket ${box} masuk size ${est.size.size}. Ongkir: ${yen}${rupiah} per paket, sudah termasuk pajak.`,
+    en: `Yamato shipping from the Osaka warehouse to ${prefecture.en}${samePrefecture ? ' (same-prefecture fare)' : ''}. Parcel ${box} falls under size ${est.size.size}. Fare: ${yen}${rupiah} per parcel, tax included.`,
+    jp: `大阪倉庫から${prefecture.jp}へのヤマト送料${samePrefecture ? '（同一都道府県内運賃）' : ''}。荷物 ${box} は${est.size.size}サイズ。運賃: ${yen}${rupiah}（1個あたり・税込）。`,
+  }[lang];
+  return JSON.stringify({
+    ready_text: readyText,
+    instruction: 'Sampaikan ready_text ini dengan angka PERSIS seperti tertulis (jangan ubah/hitung ulang). Boleh diterjemahkan ke bahasa user.',
+    note: 'Tarif resmi Yamato TA-Q-BIN (harga tunai). Belum termasuk ongkos handcarry Indonesia → Jepang. Ukuran final diukur di gudang; total final dikonfirmasi admin.',
+  });
+};
+
 const runTool = async (name: string, rawArgs: string, lang: ChatLang): Promise<string> => {
+  if (name === 'estimate_yamato_cost') return runYamatoTool(rawArgs, lang);
   if (name !== 'estimate_handcarry_cost') return JSON.stringify({ error: 'unknown_tool' });
   let args: { weight_kg?: number; direction?: Direction };
   try {

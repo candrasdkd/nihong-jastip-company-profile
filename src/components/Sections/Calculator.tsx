@@ -210,8 +210,6 @@ const Calculator: React.FC<CalculatorProps> = ({ lang }) => {
         </motion.div>
 
         <ul className="calc-disclaimer">
-          <li>{t('Tarif per kg berlaku untuk barang umum. Barang bulky, elektronik, figure, dan sepatu memiliki harga berbeda: silakan tanya admin.', 'The per-kg rate applies to regular items. Bulky items, electronics, figures, and shoes are priced differently: please ask our admin.', 'kg単価は一般的な荷物に適用されます。かさばる荷物・電化製品・フィギュア・靴は別料金のため、担当者にご確認ください。')}</li>
-          <li>{t('Minimum charge 1 kg dan dibulatkan ke atas per kelipatan 0,5 kg.', 'Minimum charge 1 kg, rounded up to the nearest 0.5 kg.', '最低料金1kg、0.5kg単位で切り上げ計算となります。')}</li>
           <li>{t('Harga dapat bervariasi tergantung jenis barang, jadwal flight, dan ketentuan bea cukai. Total final kami konfirmasi sebelum diproses.', 'Prices may vary by item type, flight schedule, and customs rules. We confirm the final total before processing.', '商品の種類、フライト状況、税関規定により価格が変動する場合があります。確定金額は処理前にご案内します。')}</li>
         </ul>
       </div>

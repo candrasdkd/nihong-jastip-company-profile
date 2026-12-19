@@ -85,7 +85,7 @@ export default async function RootLayout({
   const lang = (await params).lang;
   
   return (
-    <html lang={lang} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
+    <html lang={lang === 'jp' ? 'ja' : lang} data-scroll-behavior="smooth" className={`${display.variable} ${sans.variable}`}>
       <body>
         <Schema lang={lang as Language} />
         {children}
